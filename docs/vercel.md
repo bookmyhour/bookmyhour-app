@@ -1,6 +1,8 @@
 # Publicar BookMyHour
 
-Usa un proyecto nuevo en Vercel (Hobby solo para pruebas personales sin uso comercial) con el repositorio JaviLopezV/Turnia. Mantén separado personal-and-pilates y sus credenciales. Importar el proyecto puede iniciar el primer despliegue. Hazlo cuando vayas a publicar.
+El proyecto [book-my-hour/bookmyhour-app](https://vercel.com/book-my-hour/bookmyhour-app) despliega la rama `main` del [repositorio privado de BookMyHour](https://github.com/bookmyhour/bookmyhour-app). Antes de publicar, comprueba el equipo de Vercel y que el correo del commit esté vinculado a la cuenta de GitHub autorizada. El plan Hobby se limita a pruebas personales sin uso comercial.
+
+Usa la rama `production` del proyecto `bookmyhour` en Neon y la base de Redis `bookmyhour` en Upstash. Ambas están en Frankfurt. Usa las credenciales de este entorno y mantenlas separadas de las del despliegue anterior.
 
 ## Antes del primer despliegue
 
@@ -11,7 +13,9 @@ Usa un proyecto nuevo en Vercel (Hobby solo para pruebas personales sin uso come
 
 ## Lanzamiento
 
-Importa la raíz con Next.js, Node 24 y npm ci. En Production configura las variables del ejemplo. Prisma usa DIRECT_URL si está definida y, en su defecto, DATABASE_URL. Para Neon se recomienda configurar DIRECT_URL con la conexión directa sin pool de la misma rama y base de datos que DATABASE_URL.
+Importa la raíz con Next.js y Node 26. En Production configura las variables del ejemplo. Prisma usa DIRECT_URL si está definida y, en su defecto, DATABASE_URL. Para Neon se recomienda configurar DIRECT_URL con la conexión directa sin pool de la misma rama y base de datos que DATABASE_URL.
+
+Para el acceso de clientes con Google, usa el cliente web del proyecto `bookmyhour-519512`. Su URI de redirección debe coincidir con el origen público seguido de `/api/customer/google/callback`. Guarda GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET en Production. Al cambiar de dominio, actualiza las tres URL del entorno, vuelve a compilar y comprueba la redirección antes de retirar una URI anterior.
 
 El comando de vercel.json valida el entorno y ejecuta prisma migrate deploy solo cuando VERCEL_ENV es production y VERCEL_TARGET_ENV, si está definido, también es production. Mantén activas las variables de sistema de Vercel. Si falla la migración, se detiene el despliegue. Después se ejecuta npm run build, que genera el cliente y compila Next.js. Una compilación fallida no revierte migraciones aplicadas.
 
